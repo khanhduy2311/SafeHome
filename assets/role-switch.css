@@ -1,0 +1,82 @@
+/* Compact role selector with a single sliding selection surface. */
+@media screen {
+  .role-switch {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+    margin: 0 22px 16px;
+    padding: 4px;
+    min-height: 54px;
+    border: 1px solid #ece9eb;
+    border-radius: 18px;
+    background: #f4f2f3;
+  }
+
+  .role-switch::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc((100% - 8px) / 3);
+    border-radius: 13px;
+    background: #b91532;
+    box-shadow: 0 3px 7px #68102318, inset 0 0 0 1px #9f122b30;
+    transform: translateX(calc(var(--role-index, 0) * 100%));
+    transition: transform 380ms cubic-bezier(.22, .8, .25, 1);
+    pointer-events: none;
+  }
+
+  .role-switch button,
+  .role-switch button[aria-pressed="true"] {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 0;
+    min-height: 44px;
+    padding: 9px 4px;
+    gap: 0;
+    border: 0;
+    border-radius: 13px;
+    background: transparent;
+    box-shadow: none;
+    text-align: center;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    transition: color 220ms ease, opacity 180ms ease;
+  }
+
+  .role-switch button { color: #707078; }
+  .role-switch button[aria-pressed="true"] { color: #fff; }
+  .role-switch button > span:nth-child(2) { flex: 0 1 auto; min-width: 0; }
+  .role-switch strong {
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.4;
+    font-weight: 600;
+    letter-spacing: -.2px;
+    white-space: nowrap;
+  }
+  .role-switch .role-dot,
+  .role-switch small,
+  .role-switch button[aria-pressed="true"] small,
+  .role-switch button > svg { display: none; }
+  .role-switch button:focus-visible {
+    outline: 2px solid #96172e;
+    outline-offset: 5px;
+  }
+  @media (hover: hover) {
+    .role-switch button:not([aria-pressed="true"]):hover { color: #a31c33; }
+  }
+  @media (max-width: 360px) {
+    .role-switch { margin-left: 16px; margin-right: 16px; }
+    .role-switch strong { font-size: 10.5px; letter-spacing: -.3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .role-switch::before, .role-switch button { transition: none; }
+  }
+}
