@@ -23,8 +23,8 @@
     left: 4px;
     width: calc((100% - 8px) / 3);
     border-radius: 13px;
-    background: #b91532;
-    box-shadow: 0 3px 7px #68102318, inset 0 0 0 1px #9f122b30;
+    background: var(--red);
+    box-shadow: 0 3px 7px #e3183718;
     transform: translateX(calc(var(--role-index, 0) * 100%));
     transition: transform 380ms cubic-bezier(.22, .8, .25, 1);
     pointer-events: none;
@@ -66,11 +66,11 @@
   .role-switch button[aria-pressed="true"] small,
   .role-switch button > svg { display: none; }
   .role-switch button:focus-visible {
-    outline: 2px solid #96172e;
+    outline: 2px solid var(--red);
     outline-offset: 5px;
   }
   @media (hover: hover) {
-    .role-switch button:not([aria-pressed="true"]):hover { color: #a31c33; }
+    .role-switch button:not([aria-pressed="true"]):hover { color: var(--red); }
   }
   @media (max-width: 360px) {
     .role-switch { margin-left: 16px; margin-right: 16px; }
